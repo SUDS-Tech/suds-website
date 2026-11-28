@@ -15,6 +15,7 @@ import "./globals.css";
 import { NavBar } from "@/app/components/common/navBar";
 import Footer from "./components/common/footer";
 import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -138,8 +139,7 @@ const jsonLd = {
         "@type": "SearchAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate:
-            "https://www.suds-tech.com/?s={search_term_string}",
+          urlTemplate: "https://www.suds-tech.com/?s={search_term_string}",
         },
         "query-input": "required name=search_term_string",
       },
@@ -168,6 +168,7 @@ export default function RootLayout({
           strategy="lazyOnload"
         />
       </body>
+      <GoogleAnalytics gaId="G-5NP538LH38" />
     </html>
   );
 }
