@@ -74,7 +74,7 @@ function ServicesDropdown() {
             Mobile Apps
           </Link>
           <Link
-            href="/services/customsoftware"
+            href="/services/custom-software"
             className="block px-4 py-2 text-gray-300 hover:bg-emerald-500/10 hover:text-white transition-colors"
           >
             Custom Software
@@ -86,13 +86,13 @@ function ServicesDropdown() {
             DevOps
           </Link>
           <Link
-            href="/services/ITConsultancy"
+            href="/services/it-consultancy"
             className="block px-4 py-2 text-gray-300 hover:bg-emerald-500/10 hover:text-white transition-colors"
           >
             IT Consultancy
           </Link>
           <Link
-            href="/services/softwareInnovation"
+            href="/services/software-innovation"
             className="block px-4 py-2 text-gray-300 hover:bg-emerald-500/10 hover:text-white transition-colors"
           >
             Software Innovation

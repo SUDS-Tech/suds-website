@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { ChangeEvent, useState } from "react";
 import { Form, FormErrors } from "./types";
 import ParticleBackground from "../Homepage/particle-background";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export default function ContactForm() {
   const [form, setForm] = useState<Form>({
@@ -95,14 +96,21 @@ export default function ContactForm() {
 
       if (data.success) {
         setForm({ name: "", email: "", message: "", honeypot: "" });
-        setSuccessMessage("Message sent successfully! We'll get back to you soon.");
+        setSuccessMessage(
+          "Message sent successfully! We'll get back to you soon.",
+        );
+        sendGAEvent("event", "generate_lead", { form_name: "contact_form" });
       } else {
-        setSuccessMessage(data.error || "Failed to send message. Please try again.");
+        setSuccessMessage(
+          data.error || "Failed to send message. Please try again.",
+        );
       }
 
       setTimeout(() => setSuccessMessage(""), 5000);
     } catch {
-      setSuccessMessage("Network error. Please check your connection and try again.");
+      setSuccessMessage(
+        "Network error. Please check your connection and try again.",
+      );
       setTimeout(() => setSuccessMessage(""), 5000);
     } finally {
       setIsSubmitting(false);
